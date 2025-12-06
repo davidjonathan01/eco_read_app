@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.view.WindowInsetsController
 import android.widget.Button
@@ -32,19 +33,35 @@ class LecturaActivity : AppCompatActivity() {
             val cardText = intent.getStringExtra("card_text") ?: "Texto no encontrado"
             val cardImageName = intent.getStringExtra("card_image") ?: "img0.jpg"
 
+            // ⭐ AGREGADO: imprimir la imagen recibida
+            Log.d("LecturaActivity", "Imagen recibida: $cardImageName")
+
             // Configurar contenido
             findViewById<TextView>(R.id.detail_title).text = cardTitle
             findViewById<TextView>(R.id.detail_text).text = cardText
 
-            // Configurar la imagen
+            // Solo para ver qué llega
+            android.util.Log.d("LecturaActivity", "Imagen recibida (campo image): $cardImageName")
+
             val imageView = findViewById<ImageView>(R.id.detail_image)
             val context = this
-            val imageResId = context.resources.getIdentifier(cardImageName.substringBeforeLast("."), "drawable", context.packageName)
+
+            // 👇 MISMA LÓGICA QUE EN EL ADAPTER
+            val resourceName = "img$cardImageName"   // si llega "5" => "img5"
+            val imageResId = context.resources.getIdentifier(
+                resourceName,
+                "drawable",
+                context.packageName
+            )
+
+            android.util.Log.d("LecturaActivity", "resourceName=$resourceName - resId=$imageResId")
+
             if (imageResId != 0) {
                 imageView.setImageResource(imageResId)
             } else {
                 imageView.setImageResource(R.drawable.img2)
             }
+
             ColorExtractor.extractColors(imageView) { colors ->
                 toolbar.setBackgroundColor(colors.darkVibrantColor)
                 window.statusBarColor = colors.darkVibrantColor

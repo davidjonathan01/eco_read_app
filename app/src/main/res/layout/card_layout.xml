@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:id="@+id/card_view"
     android:layout_margin="12dp"
-    card_view:cardBackgroundColor="@color/md_theme_inversePrimary"
+    card_view:cardBackgroundColor="#CDE8E0"
     card_view:cardCornerRadius="10dp"
     card_view:cardElevation="10dp"
     card_view:contentPadding="4dp">
@@ -34,7 +34,7 @@
             android:layout_toEndOf="@+id/item_image"
             android:fontFamily="@font/garamond_regular"
             android:text="Título"
-            android:textColor="@color/md_theme_primary_mediumContrast"
+            android:textColor="#307C71"
             android:textSize="20sp"
             android:textStyle="bold" />
 

@@ -14,7 +14,7 @@
         android:layout_height="45dp"
         android:paddingStart="5dp"
         android:paddingEnd="5dp"
-        android:background="@color/md_theme_primary"
+        android:background="#CDE8E0"
         app:layout_constraintTop_toTopOf="parent"
         app:navigationIcon="@drawable/previous_icon"
         app:popupTheme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">

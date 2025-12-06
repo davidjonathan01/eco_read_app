@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.view.CuentosActivity"
-    android:background="@color/md_theme_primaryContainer">
+    android:background="#FFFFFF">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
@@ -17,7 +17,7 @@
         android:layout_marginStart="14dp"
         android:layout_marginEnd="14dp"
         android:layout_marginTop="8dp"
-        android:background="@drawable/toolbar_background"
+        android:background="@drawable/background_pregunta_encabezado"
         app:navigationIcon="@drawable/ripple_navigation_icon"
         app:popupTheme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:layout_constraintTop_toTopOf="parent"
